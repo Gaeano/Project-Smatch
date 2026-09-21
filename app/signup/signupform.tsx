@@ -1,11 +1,9 @@
 "use client";
-/* eslint-disable @next/next/no-img-element */
 
 import { useState } from 'react';
 import { Eye, EyeOff, Check } from 'lucide-react';
 import { SignupEmail } from './signup-logic';
-import { redirect } from 'next/navigation';
-
+import { useRouter } from 'next/navigation';
 function CheckPasswordmatch(password: string, confirmPassword: string): boolean {
     return password === confirmPassword;
 }
@@ -22,12 +20,13 @@ export default function SignupForm() {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitError, setSubmitError] = useState('');
 
+    const router = useRouter();
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setIsSubmitting(true);
         setSubmitError('');
 
-        const {error} = await SignupEmail(email, password, firstName, lastName);
+        const { error } = await SignupEmail(email, password, firstName, lastName);
 
         setIsSubmitting(false);
 
@@ -36,7 +35,9 @@ export default function SignupForm() {
             return;
         }
 
-        redirect('home');
+        if (!error) {
+            router.replace('/auth/verify-email');
+        }
 
     };
 

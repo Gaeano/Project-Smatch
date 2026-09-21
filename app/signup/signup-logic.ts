@@ -7,6 +7,7 @@ export async function SignupEmail(email: string, password: string, firstName: st
         email: email,
         password: password,
         options:{
+            emailRedirectTo: `${window.location.origin}/auth/confirm`,
             data:{
                 first_name: firstName,
                 last_name: lastName
